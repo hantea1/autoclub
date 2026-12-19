@@ -7,9 +7,7 @@ const vehicle = document.querySelector('#vehicle');
 const notes = document.querySelector('#notes');
 const draft = document.querySelector('#draft');
 const draftText = document.querySelector('#draft-text');
-const draftLink = document.querySelector('#draft-link');
 const copyStatus = document.querySelector('#copy-status');
-const telegramChat = draftLink.href;
 let bookingTrigger;
 
 form.hidden = false;
@@ -103,7 +101,7 @@ form.addEventListener('submit', (event) => {
     : phoneInput.getNumber('INTERNATIONAL');
 
   const lines = [
-    'Здравствуйте! Хочу записаться в «Автоклуб» на 11-й Линии, 15.',
+    'Тестовая заявка в автосервис «Пит-Линия 47».',
     `Услуга: ${service.value}`,
     `Имя: ${customerName.value.trim()}`,
     `Телефон: ${phone}`,
@@ -111,9 +109,7 @@ form.addEventListener('submit', (event) => {
   ];
   if (notes.value.trim()) lines.push(`Комментарий: ${notes.value.trim()}`);
 
-  const message = lines.join('\n');
-  draftLink.href = `${telegramChat}?text=${encodeURIComponent(message)}`;
-  draftText.textContent = message;
+  draftText.textContent = lines.join('\n');
   copyStatus.textContent = '';
   form.hidden = true;
   draft.hidden = false;
