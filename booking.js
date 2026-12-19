@@ -101,7 +101,7 @@ form.addEventListener('submit', (event) => {
     : phoneInput.getNumber('INTERNATIONAL');
 
   const lines = [
-    'Тестовая заявка в автосервис «Пит-Линия 47».',
+    'Тестовая заявка в автосервис «Моторит».',
     `Услуга: ${service.value}`,
     `Имя: ${customerName.value.trim()}`,
     `Телефон: ${phone}`,
